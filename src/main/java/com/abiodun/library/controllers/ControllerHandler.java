@@ -15,11 +15,11 @@ import static org.springframework.http.HttpStatus.NOT_FOUND;
 public class ControllerHandler {
     @ExceptionHandler(LibraryException.class)
     public ResponseEntity<?> handleLibraryException(LibraryException exception){
-        return new ResponseEntity<>(new ApiResponse<>(false, Map.of("errorMessage", exception.getMessage())), NOT_FOUND);
+        return ResponseEntity.status(NOT_FOUND).body(new ApiResponse<>(false, Map.of("errorMessage", exception.getMessage())));
     }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<?> handleLibraryException(Exception exception){
-        return new ResponseEntity<>(new ApiResponse<>(false, Map.of("errorMessage", "Something went wrong")), INTERNAL_SERVER_ERROR);
+        return ResponseEntity.status(INTERNAL_SERVER_ERROR).body(new ApiResponse<>(false, Map.of("errorMessage", "Something went wrong")));
     }
 }

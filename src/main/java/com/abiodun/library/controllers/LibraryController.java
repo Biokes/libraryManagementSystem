@@ -21,33 +21,33 @@ public class LibraryController {
     @PostMapping("/author/create")
     public ResponseEntity<?> registerAuthor(@RequestBody CreateAuthorRequest request){
         CreateAuthorResponse dto = libraryService.register(request);
-        return new ResponseEntity<>(new ApiResponse<>(true,dto),CREATED);
+        return ResponseEntity.status(OK).body(new ApiResponse<>(true,dto));
     }
     @PostMapping("/books")
     public ResponseEntity<?> createBook(@RequestBody CreateBookRequest request){
        CreateBookResponse response = libraryService.createBook(request);
-       return new ResponseEntity<>(new ApiResponse<>(true,response),OK);
+       return ResponseEntity.status(OK).body(new ApiResponse<>(true,response));
     }
     @GetMapping("/books")
     public ResponseEntity<?> getAllAuthorBooks(@RequestParam Long userId){
         AuthorResponse response = libraryService.fetchAllUserBooks(userId);
-        return new ResponseEntity<>(new ApiResponse<>(true, response), OK);
+        return  ResponseEntity.status(OK).body(new ApiResponse<>(true, response));
     }
     @GetMapping("/books/{id}")
     public ResponseEntity<?> getBook(@PathVariable Long id) {
         BookResponse bookResponse = libraryService.getBook(id);
-        return new ResponseEntity<>(new ApiResponse<>(true, bookResponse), OK);
+        return  ResponseEntity.status(OK).body(new ApiResponse<>(true, bookResponse));
     }
     @PutMapping("/books/{id}")
     public ResponseEntity<?> updateBook(@PathVariable Long id, @RequestBody UpdateBookRequest request){
         BookResponse response = libraryService.updateBook(id,request);
-        return new ResponseEntity<>(new ApiResponse<>(true, response), OK);
+        return ResponseEntity.status (OK).body(new ApiResponse<>(true, response));
     }
 
     @DeleteMapping("/books/{id}")
     public ResponseEntity<?> deleteBook(@PathVariable Long id, @RequestParam Long userId){
         libraryService.deleteBook(id, userId);
-        return new ResponseEntity<>(new ApiResponse<>(true, "Book Deleted"), OK);
+        return ResponseEntity.status(OK).body(new ApiResponse<>(true, "Book Deleted"));
     }
 
 }

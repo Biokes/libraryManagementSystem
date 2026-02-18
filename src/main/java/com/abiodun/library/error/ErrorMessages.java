@@ -2,7 +2,6 @@ package com.abiodun.library.error;
 
 import lombok.Getter;
 
-@Getter
 public enum ErrorMessages {
     INVALID_CREDENTIALS("Invalid Email PROVIDED"),
     INVALID_ID_PROVIDED("Invalid id PROVIDED"),
@@ -12,4 +11,7 @@ public enum ErrorMessages {
         this.message = message;
     }
     final String message;
+    public String getMessage(){
+        return this.message;
+    }
 }
