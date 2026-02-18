@@ -39,10 +39,10 @@ public class AppConfig {
               .authorizeHttpRequests(
                       authorizationManagerRequestMatcherRegistry -> authorizationManagerRequestMatcherRegistry
                               .requestMatchers("/h2-console/**").permitAll()
-                              .requestMatchers(HttpMethod.GET,"/api/v1/**").permitAll()
-                              .requestMatchers(HttpMethod.POST, "/api/v1/**").authenticated()
-                              .requestMatchers(HttpMethod.PUT, "/api/v1/**").authenticated()
-                              .requestMatchers(HttpMethod.DELETE, "/api/v1/**").authenticated()
+                              .requestMatchers(HttpMethod.GET,"/api/**").permitAll()
+                              .requestMatchers(HttpMethod.POST, "/api/**").authenticated()
+                              .requestMatchers(HttpMethod.PUT, "/api/**").authenticated()
+                              .requestMatchers(HttpMethod.DELETE, "/api/**").authenticated()
 
               ).httpBasic(Customizer.withDefaults());
       return http.build();
